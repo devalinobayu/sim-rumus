@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simulasi Rumus & Generate Soal — Michael El Nino 9D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Simulasi Rumus Matematika</h1>
+      <small>By <strong>Michael El Nino 9D</strong></small>
+    </div>
+
+    <nav class="nav">
+      <button id="menu-simulasi" class="nav-btn active" aria-pressed="true">Simulasi Rumus</button>
+      <button id="menu-soal" class="nav-btn" aria-pressed="false">Generate Soal</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- SIMULASI -->
+    <section id="simulasi" class="card">
+      <h2>Simulasi Rumus</h2>
+
+      <label for="jenis">Pilih jenis rumus</label>
+      <select id="jenis" aria-label="Pilih jenis rumus">
+        <option value="aritmatika">Barisan Aritmatika</option>
+        <option value="geometri">Barisan Geometri</option>
+        <option value="pola">Pola Bilangan (Un = n×(n+1))</option>
+      </select>
+
+      <div class="inputs">
+        <label for="a">a — suku pertama (a)</label>
+        <input id="a" type="number" inputmode="numeric" placeholder="contoh: 5" />
+
+        <label for="b">b — beda (b)</label>
+        <input id="b" type="number" inputmode="numeric" placeholder="contoh: 3" />
+
+        <label for="r">r — rasio (r) (untuk geometri)</label>
+        <input id="r" type="number" inputmode="numeric" placeholder="contoh: 2" />
+
+        <label for="n">n — suku ke-n</label>
+        <input id="n" type="number" inputmode="numeric" placeholder="contoh: 4" />
+      </div>
+
+      <button id="hitung" class="primary">Hitung & Jelaskan</button>
+
+      <div class="hasil" id="output-simulasi" aria-live="polite">
+        <h3>Hasil</h3>
+        <div id="simulasi-content">Masukkan nilai lalu tekan <em>Hitung &amp; Jelaskan</em>.</div>
+      </div>
+    </section>
+
+    <!-- GENERATE SOAL -->
+    <section id="soal" class="card hidden">
+      <h2>Generate Soal Otomatis</h2>
+
+      <label for="mode">Pilih tingkat kesulitan</label>
+      <select id="mode">
+        <option value="mudah">Mudah</option>
+        <option value="sedang">Sedang</option>
+        <option value="susah">Susah</option>
+      </select>
+
+      <label for="jenis-soal">Jenis soal</label>
+      <select id="jenis-soal">
+        <option value="aritmatika">Barisan Aritmatika</option>
+        <option value="geometri">Barisan Geometri</option>
+        <option value="pola">Pola Bilangan</option>
+      </select>
+
+      <div class="gen-actions">
+        <button id="generate" class="primary">Generate Soal</button>
+        <button id="reveal" class="secondary">Tunjukkan Jawaban & Langkah</button>
+      </div>
+
+      <div class="hasil" id="soal-area" aria-live="polite">
+        <h3>Soal yang di-generate</h3>
+        <div id="soalText">Klik "Generate Soal" untuk memulai.</div>
+        <div id="jawaban" class="hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 — Michael El Nino 9D · EduSim</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
